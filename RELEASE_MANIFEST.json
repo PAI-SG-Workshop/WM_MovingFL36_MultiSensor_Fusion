@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "wm_multisens_10k_model.pth",
+      "run": "wm_multisens_10k",
+      "sha256": "588bffbbad2272130970049d2dd2089fe4f9feecb8d19cb2fce61cf64bb72273",
+      "bytes": 3037624
+    }
+  ]
+}
