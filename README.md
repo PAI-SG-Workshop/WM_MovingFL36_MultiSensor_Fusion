@@ -1,14 +1,14 @@
 # WM_MovingFL36_MultiSensor_Fusion
 
-**Phase 2 item `Multi_Sensor_World_Model` - S-verification (works + converges on simple data) on FashionLetters36**
+**Phase 2 item `Multi_Sensor_World_Model` - S-verification (works + converges on simple data) on Moving-FL36 (synthetic glyph video)**
 
-Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled FL36 data; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
+Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled data named above; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
 
 ## Status
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| Multi_Sensor_World_Model | M04 prediction.world_dynamics | self_supervised (future observation) | from_scratch | pass | 0.379 mean over 3 seeds (range 0.332 - 0.423) |
+| Multi_Sensor_World_Model | M04 prediction.world_dynamics | self_supervised (future observation) | from_scratch | pass | 0.390 mean over 5 seeds (range 0.332 - 0.423) |
 
 ## Method
 
@@ -23,6 +23,8 @@ Paper: Generic multi-sensor world model (Phase 2 item name); minimal two-modalit
 | wm_multisens_10k | 777 | pass | rollout_skill_vs_copy | 0.423 | 0.166 -> 0.128 | 0.03 | eval_skill=0.423, eval_mse_model=626.595, eval_mse_copy_last=1086.370, eval_occ_iou_model=0.482, eval_occ_iou_copy_last=0.464, steps=10000, peak_vram_gb=0.160, params=757314 |
 | wm_multisens_10k_s778 | 778 | pass | rollout_skill_vs_copy | 0.332 | 0.168 -> 0.129 | 0.03 | eval_skill=0.332, eval_mse_model=725.526, eval_mse_copy_last=1086.370, eval_occ_iou_model=0.485, eval_occ_iou_copy_last=0.467, steps=10000, peak_vram_gb=0.160, params=757314 |
 | wm_multisens_10k_s779 | 779 | pass | rollout_skill_vs_copy | 0.381 | 0.168 -> 0.129 | 0.03 | eval_skill=0.381, eval_mse_model=672.355, eval_mse_copy_last=1086.370, eval_occ_iou_model=0.483, eval_occ_iou_copy_last=0.465, steps=10000, peak_vram_gb=0.160, params=757314 |
+| wm_multisens_10k_s781 | 781 | pass | rollout_skill_vs_copy | 0.407 | 0.167 -> 0.129 | 0.03 | eval_skill=0.407, eval_mse_model=643.932, eval_mse_copy_last=1086.370, eval_occ_iou_model=0.485, eval_occ_iou_copy_last=0.466, steps=10000, peak_vram_gb=0.160, params=757314 |
+| wm_multisens_10k_s782 | 782 | pass | rollout_skill_vs_copy | 0.405 | 0.168 -> 0.129 | 0.03 | eval_skill=0.405, eval_mse_model=646.291, eval_mse_copy_last=1086.370, eval_occ_iou_model=0.461, eval_occ_iou_copy_last=0.448, steps=10000, peak_vram_gb=0.160, params=757314 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -41,10 +43,10 @@ cd code
 python wm_moving.py --model multisens --name wm_multisens_10k --max-steps 10000
 ```
 
-Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 12.4, torchvision 0.20.1. Detector, data, loss, post-processing and mAP50 come unchanged from Statera-Workshop/OD_Image_1-Stage_CenterNet (commit f323948); `code/` adds only the method and the per-step loss log.
+Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 12.4, torchvision 0.20.1. The FL36 generator comes from the OD repository cloned above; the other data are named in the Results heading.
 
 ## Limitations
 
 - S level: one seed per row, no hyper-parameter search, short schedules (CenterNet 30 epochs; official 140).
-- FL36 is synthetic and controlled; nothing here is a robot, Jetson or driving-stack result.
+- The data are small and controlled; nothing here is a robot, Jetson or driving-stack result.
 - Laptop GPU numbers (time, memory) are for reference only.
